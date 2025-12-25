@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Expert Systems</title>
+    <style>
+        /* Modern Reset */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #f4f7f6; /* Light grey-blue background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav { 
+            background-color: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #2c3e50;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            gap: 30px;
+        }
+
+        nav a { 
+            text-decoration: none; 
+            color: #555;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active { 
+            color: #007bff; /* Tech Blue */
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #007bff;
+        }
+
+        /* Main Layout */
+        .container { 
+            max-width: 1100px; 
+            margin: 4rem auto; 
+            padding: 0 2rem; 
+        }
+
+        .content-card { 
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            display: flex;
+            overflow: hidden;
+            min-height: 500px;
+        }
+
+        /* Text Side */
+        .text-section { 
+            flex: 1; 
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 { 
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            color: #007bff;
+        }
+
+        p { 
+            margin-bottom: 1.5rem;
+            color: #5a6b7c;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* Mission List */
+        .mission-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .mission-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .mission-list li::before {
+            content: '➔';
+            position: absolute;
+            left: 0;
+            color: #007bff;
+        }
+
+        /* Image Side */
+        .image-section { 
+            flex: 1; 
+            background-color: #e9ecef;
+            position: relative;
+        }
+
+        .image-section img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-card { 
+                flex-direction: column; 
+            }
+            .image-section {
+                height: 250px;
+            }
+            .text-section {
+                padding: 2rem;
+            }
+            nav ul {
+                display: none; 
+            }
+            .nav-container {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">AI Systems<span style="color:#007bff;">.pk</span></a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html" class="active">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contactus.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="content-card">
+            <div class="text-section">
+                <h1>Our <span>Mission</span></h1>
+                
+                <p>Founded in 2025, the Center for Expert Systems Research has been at the forefront of artificial intelligence innovation in South Asia. Our institute bridges the gap between theoretical AI models and practical, industry-grade solutions.</p>
+                
+                <p>Our interdisciplinary team consists of data scientists, knowledge engineers, and domain specialists who work collaboratively to encode human expertise into intelligent software.</p>
+                
+                <ul class="mission-list">
+                    <li>Advancing Rule-Based AI Architectures</li>
+                    <li>Democratizing Expert Knowledge</li>
+                    <li>Developing Sustainable Tech Solutions</li>
+                    <li>Training the Next Generation of AI Engineers</li>
+                </ul>
+            </div>
+            
+            <div class="image-section">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&h=800&fit=crop" 
+                     alt="AI Research Lab Team">
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+</head>
+<body>
+    
+</body>
+</html>

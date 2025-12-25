@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Systems Pakistan</title>
+    <style>
+        /* Modern Reset */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #f4f7f6; /* Light grey-blue background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav { 
+            background-color: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #2c3e50;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            gap: 30px;
+        }
+
+        nav a { 
+            text-decoration: none; 
+            color: #555;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active { 
+            color: #007bff; /* Tech Blue */
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #007bff;
+        }
+
+        /* Main Layout */
+        section {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        .container { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 0 2rem; 
+        }
+
+        .content-card { 
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            display: flex;
+            overflow: hidden;
+            min-height: 500px;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Text Side */
+        .text-section { 
+            flex: 1; 
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 { 
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            color: #007bff;
+        }
+
+        p { 
+            margin-bottom: 1.5rem;
+            color: #5a6b7c;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* Stats/Highlight Box */
+        .highlight-box {
+            background: #f0f7ff;
+            border-left: 4px solid #007bff;
+            padding: 15px 20px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        .highlight-box strong {
+            color: #0056b3;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Mission List */
+        .mission-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .mission-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .mission-list li::before {
+            content: '➔';
+            position: absolute;
+            left: 0;
+            color: #007bff;
+        }
+
+        /* Image Side */
+        .image-section { 
+            flex: 1; 
+            background-color: #e9ecef;
+            position: relative;
+        }
+
+        .image-section img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* Page Headers for Sections */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            margin-top: 4rem;
+        }
+        .page-header h1 { font-size: 2.5rem; color: #2c3e50; margin-bottom: 1rem; }
+        .page-header p { max-width: 700px; margin: 0 auto; color: #666; font-size: 1.1rem; }
+
+        /* Services Grid */
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #007bff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: #f0f7ff;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* Detail List inside cards */
+        .service-details {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 1rem;
+        }
+        .service-details li {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 5px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .service-details li::before {
+            content: "✓";
+            color: #007bff;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Button */
+        .card-btn {
+            display: block;
+            text-align: center;
+            background: #fff;
+            color: #007bff;
+            border: 2px solid #007bff;
+            padding: 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .card-btn:hover {
+            background: #007bff;
+            color: white;
+        }
+
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Contact Form Card */
+        .contact-form-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-top: 4px solid #007bff;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover { background: #0056b3; }
+
+        /* Contact Info Card */
+        .contact-info-card {
+            background: #2c3e50;
+            color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+        }
+        .info-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #a4b7c9;
+        }
+        .info-item p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .info-item a {
+            color: white;
+            text-decoration: none;
+        }
+        .info-item a:hover { text-decoration: underline; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-card { 
+                flex-direction: column; 
+            }
+            .image-section {
+                height: 250px;
+            }
+            .text-section {
+                padding: 2rem;
+            }
+            .nav-container { justify-content: center; }
+            nav ul { display: none; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">AI Systems<span style="color:#007bff;">.pk</span></a>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contactus.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    
+    <section id="home">
+        <div class="container">
+            <div class="content-card">
+                <div class="text-section">
+                    <h1>Expert Systems in <span>Pakistan</span></h1>
+                    
+                    <p>Expert systems represent cutting-edge AI technology that emulates human expert decision-making. These rule-based systems solve complex problems in fields like medical diagnosis, engineering design, and financial analysis.</p>
+                    
+                    <p>Pakistan's universities lead in expert system research, developing applications for agriculture optimization, healthcare diagnostics, and industrial automation.</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Innovation Impact</strong>
+                        Local institutions have created systems that achieve 92% accuracy in crop disease identification.
+                    </div>
+
+                    <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #888;">
+                        These systems use knowledge bases containing thousands of rules derived from domain experts, combined with inference engines that apply forward/backward chaining algorithms for optimal solutions.
+                    </p>
+                </div>
+                
+                <div class="image-section">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&h=800&fit=crop" 
+                         alt="Artificial Intelligence Network">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="about">
+        <div class="container">
+            <div class="content-card">
+                <div class="text-section">
+                    <h1>Our <span>Mission</span></h1>
+                    
+                    <p>Founded in 2010, the Center for Expert Systems Research has been at the forefront of artificial intelligence innovation in South Asia. Our institute bridges the gap between theoretical AI models and practical, industry-grade solutions.</p>
+                    
+                    <p>Our interdisciplinary team consists of data scientists, knowledge engineers, and domain specialists who work collaboratively to encode human expertise into intelligent software.</p>
+                    
+                    <ul class="mission-list">
+                        <li>Advancing Rule-Based AI Architectures</li>
+                        <li>Democratizing Expert Knowledge</li>
+                        <li>Developing Sustainable Tech Solutions</li>
+                        <li>Training the Next Generation of AI Engineers</li>
+                    </ul>
+                </div>
+                
+                <div class="image-section">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&h=800&fit=crop" 
+                         alt="AI Research Lab Team">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="services">
+        <div class="page-header">
+            <h1>Our Core Services</h1>
+            <p>We provide specialized rule-based AI solutions designed to solve complex problems across specific industries. Our inference engines emulate human decision-making to deliver high-accuracy results.</p>
+        </div>
+
+        <div class="services-container">
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <div class="icon">🌾</div>
+                    <h3>Agriculture Optimization</h3>
+                    <p>Our agricultural expert systems are designed to revolutionize crop management. We utilize deep knowledge bases to assist farmers and agronomists in maximizing yield.</p>
+                    <ul class="service-details">
+                        <li>Crop Disease Identification (92% Accuracy)</li>
+                        <li>Soil Nutrient Analysis</li>
+                        <li>Harvest Timing Optimization</li>
+                    </ul>
+                    <a href="#" class="card-btn">View Case Study</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">🏥</div>
+                    <h3>Healthcare Diagnostics</h3>
+                    <p>We develop clinical decision support systems that assist medical professionals. Our engines process patient symptoms against thousands of rules to suggest diagnoses.</p>
+                    <ul class="service-details">
+                        <li>Automated Symptom Analysis</li>
+                        <li>Medical History Interpretation</li>
+                        <li>Treatment Plan Suggestions</li>
+                    </ul>
+                    <a href="#" class="card-btn">Learn More</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">🏭</div>
+                    <h3>Industrial Automation</h3>
+                    <p>Streamline your engineering processes with our design and automation tools. We model complex engineering constraints to prevent errors before production begins.</p>
+                    <ul class="service-details">
+                        <li>Engineering Design Validation</li>
+                        <li>Fault Detection Systems</li>
+                        <li>Process Control Logic</li>
+                    </ul>
+                    <a href="#" class="card-btn">View Solutions</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="icon">📈</div>
+                    <h3>Financial Analysis</h3>
+                    <p>Our financial expert systems emulate the decision-making of top analysts. We help institutions mitigate risk and identify investment opportunities through logic-based evaluation.</p>
+                    <ul class="service-details">
+                        <li>Risk Assessment Logic</li>
+                        <li>Portfolio Optimization</li>
+                        <li>Market Trend Analysis</li>
+                    </ul>
+                    <a href="#" class="card-btn">View Reports</a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contact">
+        <div class="container">
+            <div class="page-header">
+                <h1>Get in Touch</h1>
+                <p>Have a project in mind? Our team of AI engineers is ready to assist you.</p>
+            </div>
+
+            <div class="contact-grid">
+                
+                <div class="contact-form-card">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Dr. Ali Ahmed">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="ali@university.edu.pk">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" class="form-control">
+                                <option>General Inquiry</option>
+                                <option>Request Consultation</option>
+                                <option>Academic Partnership</option>
+                                <option>Technical Support</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" placeholder="Describe your requirements..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="info-item">
+                        <h3>📍 Head Office</h3>
+                        <p>National Science & Tech Park<br>H-12 Sector, Islamabad</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <h3>📞 Phone</h3>
+                        <p>+92 (51) 9085-0000</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <h3>📧 Email</h3>
+                        <p><a href="mailto:info@expertsystems.pk">info@expertsystems.pk</a></p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <h3>🕒 Working Hours</h3>
+                        <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

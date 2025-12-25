@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Expert Systems</title>
+    <style>
+        /* Modern Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #f4f7f6; color: #333; line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav { 
+            background-color: #fff; box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; display: flex;
+            justify-content: space-between; align-items: center; padding: 1rem 2rem;
+        }
+        .logo {
+            font-weight: 700; font-size: 1.4rem; color: #2c3e50; text-decoration: none;
+        }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { 
+            text-decoration: none; color: #555; font-weight: 500; transition: color 0.3s ease;
+        }
+        nav a:hover, nav a.active { color: #007bff; }
+        nav a.active { color: #007bff; font-weight: 700; }
+
+        /* Header */
+        .page-header {
+            background: #fff;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .page-header h1 { font-size: 2.5rem; color: #2c3e50; margin-bottom: 1rem; }
+        .page-header p { max-width: 700px; margin: 0 auto; color: #666; font-size: 1.1rem; }
+
+        /* Services Grid */
+        .container { max-width: 1200px; margin: 3rem auto; padding: 0 2rem; }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #007bff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: #f0f7ff;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            flex-grow: 1; /* Pushes button to bottom */
+        }
+
+        /* Detail List inside cards */
+        .service-details {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 1rem;
+        }
+        .service-details li {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 5px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .service-details li::before {
+            content: "✓";
+            color: #007bff;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Button */
+        .card-btn {
+            display: block;
+            text-align: center;
+            background: #fff;
+            color: #007bff;
+            border: 2px solid #007bff;
+            padding: 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .card-btn:hover {
+            background: #007bff;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { justify-content: center; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">AI Systems<span style="color:#007bff;">.pk</span></a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="contactus.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="page-header">
+        <h1>Our Core Services</h1>
+        <p>We provide specialized rule-based AI solutions designed to solve complex problems across specific industries. Our inference engines emulate human decision-making to deliver high-accuracy results.</p>
+    </div>
+
+    <div class="container">
+        <div class="services-grid">
+            
+            <div class="service-card">
+                <div class="icon">🌾</div>
+                <h3>Agriculture Optimization</h3>
+                <p>Our agricultural expert systems are designed to revolutionize crop management. We utilize deep knowledge bases to assist farmers and agronomists in maximizing yield.</p>
+                <ul class="service-details">
+                    <li>Crop Disease Identification (92% Accuracy)</li>
+                    <li>Soil Nutrient Analysis</li>
+                    <li>Harvest Timing Optimization</li>
+                </ul>
+                <a href="#" class="card-btn">View Case Study</a>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">🏥</div>
+                <h3>Healthcare Diagnostics</h3>
+                <p>We develop clinical decision support systems that assist medical professionals. Our engines process patient symptoms against thousands of rules to suggest diagnoses.</p>
+                <ul class="service-details">
+                    <li>Automated Symptom Analysis</li>
+                    <li>Medical History Interpretation</li>
+                    <li>Treatment Plan Suggestions</li>
+                </ul>
+                <a href="#" class="card-btn">Learn More</a>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">🏭</div>
+                <h3>Industrial Automation</h3>
+                <p>Streamline your engineering processes with our design and automation tools. We model complex engineering constraints to prevent errors before production begins.</p>
+                <ul class="service-details">
+                    <li>Engineering Design Validation</li>
+                    <li>Fault Detection Systems</li>
+                    <li>Process Control Logic</li>
+                </ul>
+                <a href="#" class="card-btn">View Solutions</a>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">📈</div>
+                <h3>Financial Analysis</h3>
+                <p>Our financial expert systems emulate the decision-making of top analysts. We help institutions mitigate risk and identify investment opportunities through logic-based evaluation.</p>
+                <ul class="service-details">
+                    <li>
+</head>
+<body>
+    
+</body>
+</html>
